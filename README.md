@@ -4,7 +4,19 @@
 
 [Download the latest release](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/latest)
 
-Public downloads for CD Pipeline Collection and its seven standalone tools. Source code is maintained separately in a private repository. No GitHub account is required to download a published release.
+Public downloads for CD Pipeline Collection and its five standalone tools. Source code is maintained separately in a private repository. No GitHub account is required to download a published release.
+
+## Simplified collection in v1.6.1
+
+Production Tracker and Storage Manager are removed from the collection and new standalone packages. All six remaining workspaces open at launch: **Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Proxy Tree, and Integrations**. Auto Ingest is selected first. Retired source archives, preferences, credentials, media and older public downloads are preserved.
+
+Auto Ingest monitors new drive mounts according to your saved automatic-copy setting; launching the app does not queue already-mounted drives. Auto Upload watching, Folder Builder creation and Proxy Tree encoding still use their existing Start/Create controls. Standalone apps activate only their own tool. If another app already owns a feature, the other workspaces still open and the blocked feature can be retried.
+
+The shell builds screens as you visit them, retains visited screen state, and coalesces status changes so progress updates do not refresh every tab. Auto Upload adds discovered files in batches and uploads ready jobs serially without the previous five-second gap; its read-only discovery continues during a long upload. Existing-file approval, settling, pause, skip, retry timing and resume checkpoints remain. A 1,000-file synthetic scan produced one queue update rather than 1,000.
+
+Proxy Tree coalesces progress with indexed row updates. Folder Builder caches unchanged previews and checks mounted destinations off the UI thread. CD PP EXT fetches signed metadata/signature pairs concurrently with the same verification. Auto Ingest's existing bounded-memory, no-overwrite and thermal-pressure controls remain. Encoding quality/concurrency defaults were not increased. Integrations now offers the Slack, Dropbox and Adobe connections used by the remaining features; quitting it drains account-only tests before releasing access.
+
+[Download v1.6.1](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/v1.6.1), or use **Check for updates… → Install and restart**. The existing updater accepts the smaller signed feed, so a working v1.5.2+ installation needs no delete/reinstall. Offline Premiere **1.0.15** and Resolve **1.0.5** installers are included. Automated local release checks and anonymous public-download/update-fixture verification pass; live provider/SMB throughput, hardware temperatures and NLE behavior still need validation in your environment.
 
 ## Fewer Keychain requests in v1.5.6
 
@@ -16,13 +28,13 @@ Credentials remain in Keychain. The app preserves old entries for recovery, reco
 
 Version 1.5.6 also fixes a status-file race in the updater that could falsely report unsafe permissions while the helper replaced a valid acknowledgment. It retries only detached reads and keeps the security checks in place.
 
-Collection and all seven standalone apps are included. Use **Check for updates… → Install and restart**, then **Integrations → Restore saved connections**. Missing, expired, or revoked provider connections may still need sign-in. Isolated credential, cancellation, renewal, and regression checks pass without reading real accounts or sending messages.
+That earlier release included the collection and all seven original standalone apps; v1.6.1 provides the five retained tools. Use **Check for updates… → Install and restart**, then **Integrations → Restore saved connections**. Missing, expired, or revoked provider connections may still need sign-in. Isolated credential, cancellation, renewal, and regression checks pass without reading real accounts or sending messages.
 
 ## Choose your app
 
-- **CD-Pipeline-Collection-Installer**: one window with Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Production Tracker, Proxy Tree, Storage Manager, and shared Integrations.
-- **CD-PIPELINE-STANDALONE-APPS**: all seven independent apps; install only the tools you need. Each uses the CD logo with its feature name underneath.
-- **CD-Pipeline-ingest / upload / extensions / folders / production / proxies / storage**: individual app ZIPs. The `collection` ZIP is the app-only version of the master installer.
+- **CD-Pipeline-Collection-Installer**: one window with Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Proxy Tree, and shared Integrations.
+- **CD-PIPELINE-STANDALONE-APPS**: all five retained independent apps; install only the tools you need. Each uses the CD logo with its feature name underneath.
+- **CD-Pipeline-ingest / upload / extensions / folders / proxies**: individual app ZIPs. The `collection` ZIP is the app-only version of the master installer.
 - **CD-PP-EXT.zip**: Premiere panel installer.
 - **CD-RESOLVE-EXT.zip**: separate native DaVinci Resolve Studio 21.2+ integration installer, with Exporter, Proxy Swapper, Local Relink, Online Master, Multicam Sync, and Project Media. Automated mock-host checks pass; live Resolve relinking/rendering still needs validation on a project copy.
 
@@ -50,9 +62,11 @@ Multicam containers and underlying media are checked separately. Current-project
 
 **Publishing now uses verified local builds.** The release Mac runs the committed checks before upload and binds the result to the exact source commit and upload hashes. Normal source pushes do not start hosted GitHub builds; the optional workflow is manual-only. Signed installers and update metadata remain in this public repository while source code stays private. Existing signature, checksum, identity, draft and latest-app protections remain.
 
-[Download this extension update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-11-25-01), or use **CD PP EXT → Check for updates**. Quit the relevant host before installing and reopen afterward. No collection reinstall or GitHub sign-in is required. The latest application remains **v1.5.6**, whose bundled offline installers are the earlier Premiere 1.0.11 and Resolve 1.0.3. Local automated checks and public download verification pass; **live host rendering, SMB behavior, camera-angle playback and audio routing still need validation on a saved project copy**.
+[Download this extension update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-11-25-01), or use **CD PP EXT → Check for updates**. Quit the relevant host before installing and reopen afterward. No collection reinstall or GitHub sign-in is required. The **v1.6.1** application includes these Premiere 1.0.15 and Resolve 1.0.5 offline installers. Local automated checks and public download verification pass; **live host rendering, SMB behavior, camera-angle playback and audio routing still need validation on a saved project copy**.
 
-## New in v1.5.5
+## Earlier reporting tools in v1.5.5
+
+Production Tracker and Storage Manager described below are retired from v1.6.1. This section documents older downloads only.
 
 **Production Tracker and Storage Manager email tests are fixed.** Both now have **Test email connection**, which sends a short message to the tool's configured recipients and shows progress and a result. This test does not wait for Google Sheets, drive scans, OFTV, or Slack. Storage Manager can test email during a drive scan.
 
@@ -77,7 +91,7 @@ Placement is accurate to video frames; this is not sample-accurate audio alignme
 
 These host installers are available as an [independent extension update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-11-18-02). Use **CD PP EXT → Check for updates** in the collection or standalone app. An installed v1.5.3 collection can update the extensions without reinstalling the collection. The v1.5.4 collection also includes the new offline installers.
 
-The collection continues to open with **0 tools running** and no selected tab. Exporter drive search lets you choose a drive or folder, including a mounted SMB share, then select the matching project delivery path.
+That earlier release opened with no tools running; **v1.6.1 opens all six retained workspaces** with Auto Ingest selected. Exporter drive search lets you choose a drive or folder, including a mounted SMB share, then select the matching project delivery path.
 
 ## Updates
 
