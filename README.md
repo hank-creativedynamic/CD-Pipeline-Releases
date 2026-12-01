@@ -6,6 +6,16 @@
 
 Public downloads for CD Pipeline Collection and its five standalone tools. Source code is maintained separately in a private repository. No GitHub account is required to download a published release.
 
+## Auto Upload AAF audio fix in v1.6.2
+
+Auto Upload now ignores the generated WAV names seen during Premiere AAF export: a complete 8-4-4-4-12 hexadecimal ID, optionally followed by an underscore and digits, ending in `.wav` (case-insensitive). These component files stay out of the queue and manual-review list. Normal named WAV mixdowns, finished AAFs, GUID-named videos and packaged ZIP deliveries remain eligible.
+
+Matching unfinished saved entries are automatically skipped and hidden when the updated app owns Auto Upload. IDs and remote checkpoints remain saved; completed history stays intact. Approval, Retry and processing cannot revive excluded components. The filter does not delete local or remote files. An already-sent object remains online.
+
+The scanner preserves directory, package and shortcut boundaries while avoiding size/date checks for excluded WAVs. It also fixes a directory-enumeration call that could skip normal sibling folders after a shortcut. Isolated regressions cover 1,000 generated WAVs, normal delivery, old queues, ownership and late upload completion.
+
+**Pause watching**, let the current upload finish or skip it as appropriate, then use the **application menu → Check for updates… → Install and restart**. Resume watching afterward. [Download v1.6.2](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/v1.6.2) includes the collection and five standalone apps. Release checks, signed public downloads and all six temporary updater-install tests passed.
+
 ## Simplified collection in v1.6.1
 
 Production Tracker and Storage Manager are removed from the collection and new standalone packages. All six remaining workspaces open at launch: **Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Proxy Tree, and Integrations**. Auto Ingest is selected first. Retired source archives, preferences, credentials, media and older public downloads are preserved.
