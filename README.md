@@ -58,7 +58,21 @@ Progress now updates after each file and shows the direction, current source and
 
 Premiere’s media loading, conforming and storage waits can still take time. Adobe recommends a fast local SSD for each workstation’s Media Cache, including shared-storage workflows. See [Adobe’s shared-storage guidance](https://helpx.adobe.com/in/premiere/desktop/collaborate-with-others/collaborate-using-productions/general-best-practices-for-using-productions-on-shared-storage.html).
 
-## Latest extensions: Premiere 1.0.15 / Resolve 1.0.5
+## Tool Box: Premiere 1.0.16 / Resolve 1.0.6
+
+A new **Tool Box** tab groups independent CD editing utilities in both extensions: searchable commands and saved chains, additive folder-to-bin watching, reusable source-file shelves, batch timelines, timeline duplication, folder bookmarks, manual session logs and panel shortcuts.
+
+Folder watching is explicit. Files already present when watching starts remain for manual import; only later settled arrivals import automatically. Incomplete scans, changed projects and import errors stop watching. No source files or existing bins are deleted, moved or overwritten. Timeline changes require verified project backups.
+
+Resolve additionally offers native still export, supported native effects on selected ordinary clips, and selected multicam flattening on a verified separate timeline copy. The original timeline is retained and restored. Premiere frame export and arbitrary effects remain native editor workflows. Clip shelves store ordered file references, retain current source marks, and do not certify independent Premiere Production ownership; use Project Media for ownership audit/localization.
+
+These utilities cover supported scripting workflows and are not full replacements for third-party plugins. Advanced generic unnest/unmerge with effect/keyframe preservation, animated anchor compensation, custom GPU effects, clipboard insertion, global shortcuts/control-surface hooks, .kys conversion and gamification are not included.
+
+[Download Tool Box](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-01), or use **CD PP EXT → Check for updates** in the collection or standalone app. Quit the relevant editor before installing and reopen afterward. No collection reinstall or GitHub login is required. The latest application update remains **v1.6.2**, whose bundled offline host installers remain the earlier versions.
+
+The 240 new Tool Box checks and full committed extension release checks passed locally. Anonymous downloads passed the production updater's pinned signature, checksum and package checks; every packaged source file matches the release commit. **Live editor validation remains pending; first use should be on a project copy.**
+
+## Earlier extensions: Premiere 1.0.15 / Resolve 1.0.5
 
 **Exporter creates missing delivery paths.** Both plugins show the exact destination before export. Missing project/category folders are created only when **Export** or **Queue export** is clicked, under the selected existing export location. Searches and previews are read-only. Existing numbered EXPORTS containers are reused where unambiguous; multiple matches still require a choice. If no project path exists, select an existing drive/folder to anchor the proposed `EXPORTS / project / category` route. Partial searches do not silently invent a destination.
 
