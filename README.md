@@ -58,6 +58,16 @@ Progress now updates after each file and shows the direction, current source and
 
 Premiere’s media loading, conforming and storage waits can still take time. Adobe recommends a fast local SSD for each workstation’s Media Cache, including shared-storage workflows. See [Adobe’s shared-storage guidance](https://helpx.adobe.com/in/premiere/desktop/collaborate-with-others/collaborate-using-productions/general-best-practices-for-using-productions-on-shared-storage.html).
 
+## Faster bin sync: Premiere 1.0.18 / Resolve 1.0.8
+
+Watching normally checks for new files about every **2 seconds instead of 30**, with adaptive backoff for slow folders. Idle checks use lightweight project identity rather than repeatedly walking the Media Pool. Resolve imports full files in groups of up to **50 per target bin**, while preserving exact-path deduplication, verified backups and source/bin/project checks.
+
+Folder scans reuse verified ancestry within each scan and overlap a maximum of four metadata reads. The five-second settling requirement and fresh import-time verification remain. Existing files still require manual approval; manual and background-watch scans remain independent. This release includes the prior WAV-import and expired-scan repairs.
+
+Controlled regression fixtures: 100 same-bin files use **2 native import calls instead of 100**; ten idle watches on a mocked 1,000-clip project make **zero Media Pool inventories**; a disposable 1,000-file nested folder scan uses **1,671 metadata calls versus 4,960 before**. These counts do not promise equivalent real-drive speedups. Source writes, SMB, backup export and Resolve’s media processing still affect completion time.
+
+[Download the faster bin-sync update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-04-01), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installing. The 347 Tool Box checks and full committed local extension checks pass; anonymous downloads pass the production updater’s signature, checksum and package validation. Live import throughput remains unmeasured. The latest application update remains **v1.6.2**, whose offline host installers are older.
+
 ## Folder sync repairs: Premiere 1.0.17 / Resolve 1.0.7
 
 Resolve now imports ordinary full audio/media files through the Media Storage route used in Blackmagic’s supplied Workflow Integration JavaScript example. This addresses the **Invalid StartIndex or EndIndex** error seen with WAV files. Tool Box, Multicam Sync production audio and Project Media copies use the repaired route. No image-sequence frame ranges are guessed and no automatic import retry is added.
