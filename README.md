@@ -58,6 +58,16 @@ Progress now updates after each file and shows the direction, current source and
 
 Premiere’s media loading, conforming and storage waits can still take time. Adobe recommends a fast local SSD for each workstation’s Media Cache, including shared-storage workflows. See [Adobe’s shared-storage guidance](https://helpx.adobe.com/in/premiere/desktop/collaborate-with-others/collaborate-using-productions/general-best-practices-for-using-productions-on-shared-storage.html).
 
+## Folder sync repairs: Premiere 1.0.17 / Resolve 1.0.7
+
+Resolve now imports ordinary full audio/media files through the Media Storage route used in Blackmagic’s supplied Workflow Integration JavaScript example. This addresses the **Invalid StartIndex or EndIndex** error seen with WAV files. Tool Box, Multicam Sync production audio and Project Media copies use the repaired route. No image-sequence frame ranges are guessed and no automatic import retry is added.
+
+In both extensions, background watching keeps a separate scan from the manual list you are reviewing. Watching no longer expires selected manual files. Import is enabled only after actual selection; an import attempt consumes and clears that reviewed list, and a failure asks for a fresh scan. Stop/cancel and expiry prevent stale or late imports. Existing additive behavior, exact-file checks, project guards and verified backups remain.
+
+[Download the repaired installers](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-02), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installation. Use this current GitHub download rather than the older offline installers bundled in application v1.6.2. The latest application update remains v1.6.2.
+
+The 311 Tool Box checks and complete committed local extension release checks pass. Anonymous downloads match the published source files and pass signature, checksum and package verification. Live editor validation of the repaired import route remains pending; first use should be on a project copy. No real project or source media was changed by the automated tests.
+
 ## Tool Box: Premiere 1.0.16 / Resolve 1.0.6
 
 A new **Tool Box** tab groups independent CD editing utilities in both extensions: searchable commands and saved chains, additive folder-to-bin watching, reusable source-file shelves, batch timelines, timeline duplication, folder bookmarks, manual session logs and panel shortcuts.
