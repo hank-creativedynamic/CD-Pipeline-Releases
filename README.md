@@ -4,9 +4,21 @@
 
 [Download the latest release](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/latest)
 
-Public downloads for CD Pipeline Collection and its five standalone tools. Source code is maintained separately in a private repository. No GitHub account is required to download a published release.
+Public downloads for CD Pipeline Collection and its three standalone tools. Source code is maintained separately in a private repository. No GitHub account is required to download a published release.
 
-## Auto Upload AAF audio fix in v1.6.2
+## Current collection: v1.7.0
+
+The collection now contains only **Extension Updater, Proxy Generator, and Folder Builder**. All three workspaces open at launch, with Extension Updater selected. Auto Ingest, Auto Upload, and Integrations are removed from the application and new standalone packages.
+
+Existing folder and proxy settings, saved queues, credentials, and media are preserved. The removed features do not start background workers or account setup in this version. Older standalone apps and historical downloads are left in place; those older apps are not part of the new collection.
+
+Use **application menu → Check for updates… → Install and restart**, or [download v1.7.0](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/v1.7.0). The collection and all three standalone apps use the existing signed updater. Offline host installers now include Premiere **1.0.18** and Resolve **1.0.8**; the host extensions retain their CD PP EXT and CD RESOLVE EXT names.
+
+The complete local release checks, anonymous public-download verification, and temporary updater installation checks passed. Live NLE rendering and storage performance depend on the editor and media environment.
+
+## Earlier releases
+
+### Auto Upload AAF audio fix in v1.6.2
 
 Auto Upload now ignores the generated WAV names seen during Premiere AAF export: a complete 8-4-4-4-12 hexadecimal ID, optionally followed by an underscore and digits, ending in `.wav` (case-insensitive). These component files stay out of the queue and manual-review list. Normal named WAV mixdowns, finished AAFs, GUID-named videos and packaged ZIP deliveries remain eligible.
 
@@ -16,7 +28,7 @@ The scanner preserves directory, package and shortcut boundaries while avoiding 
 
 **Pause watching**, let the current upload finish or skip it as appropriate, then use the **application menu → Check for updates… → Install and restart**. Resume watching afterward. [Download v1.6.2](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/v1.6.2) includes the collection and five standalone apps. Release checks, signed public downloads and all six temporary updater-install tests passed.
 
-## Simplified collection in v1.6.1
+### Simplified collection in v1.6.1
 
 Production Tracker and Storage Manager are removed from the collection and new standalone packages. All six remaining workspaces open at launch: **Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Proxy Tree, and Integrations**. Auto Ingest is selected first. Retired source archives, preferences, credentials, media and older public downloads are preserved.
 
@@ -28,7 +40,7 @@ Proxy Tree coalesces progress with indexed row updates. Folder Builder caches un
 
 [Download v1.6.1](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/v1.6.1), or use **Check for updates… → Install and restart**. The existing updater accepts the smaller signed feed, so a working v1.5.2+ installation needs no delete/reinstall. Offline Premiere **1.0.15** and Resolve **1.0.5** installers are included. Automated local release checks and anonymous public-download/update-fixture verification pass; live provider/SMB throughput, hardware temperatures and NLE behavior still need validation in your environment.
 
-## Fewer Keychain requests in v1.5.6
+### Fewer Keychain requests in v1.5.6
 
 Saved integration credentials now share **one protected macOS Keychain entry**. Background token renewals, account checks, and automatic setup cannot open password dialogs. When access is blocked, use **Integrations → Restore saved connections**. Standalone recovery checks only that tool's relevant accounts. Explicit recovery verifies both read and update access by saving identical credential values; macOS may request approval separately for these operations. Canceling an access request stops further recovery requests.
 
@@ -42,9 +54,9 @@ That earlier release included the collection and all seven original standalone a
 
 ## Choose your app
 
-- **CD-Pipeline-Collection-Installer**: one window with Auto Ingest, Auto Upload, CD PP EXT, Folder Builder, Proxy Tree, and shared Integrations.
-- **CD-PIPELINE-STANDALONE-APPS**: all five retained independent apps; install only the tools you need. Each uses the CD logo with its feature name underneath.
-- **CD-Pipeline-ingest / upload / extensions / folders / proxies**: individual app ZIPs. The `collection` ZIP is the app-only version of the master installer.
+- **CD-Pipeline-Collection-Installer**: one window with Extension Updater, Proxy Generator, and Folder Builder.
+- **CD-PIPELINE-STANDALONE-APPS**: the three independent apps; install only the tools you need. Each uses the CD logo with its feature name underneath.
+- **CD-Pipeline-extensions / folders / proxies**: individual app ZIPs. The `collection` ZIP is the app-only version of the master installer.
 - **CD-PP-EXT.zip**: Premiere panel installer.
 - **CD-RESOLVE-EXT.zip**: separate native DaVinci Resolve Studio 21.2+ integration installer, with Exporter, Proxy Swapper, Local Relink, Online Master, Multicam Sync, and Project Media. Automated mock-host checks pass; live Resolve relinking/rendering still needs validation on a project copy.
 
@@ -66,7 +78,7 @@ Folder scans reuse verified ancestry within each scan and overlap a maximum of f
 
 Controlled regression fixtures: 100 same-bin files use **2 native import calls instead of 100**; ten idle watches on a mocked 1,000-clip project make **zero Media Pool inventories**; a disposable 1,000-file nested folder scan uses **1,671 metadata calls versus 4,960 before**. These counts do not promise equivalent real-drive speedups. Source writes, SMB, backup export and Resolve’s media processing still affect completion time.
 
-[Download the faster bin-sync update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-04-01), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installing. The 347 Tool Box checks and full committed local extension checks pass; anonymous downloads pass the production updater’s signature, checksum and package validation. Live import throughput remains unmeasured. The latest application update remains **v1.6.2**, whose offline host installers are older.
+[Download the faster bin-sync update](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-04-01), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installing. The 347 Tool Box checks and full committed local extension checks pass; anonymous downloads pass the production updater’s signature, checksum and package validation. Live import throughput remains unmeasured. The current application release is **v1.7.0**, which bundles these host installers.
 
 ## Folder sync repairs: Premiere 1.0.17 / Resolve 1.0.7
 
@@ -74,7 +86,7 @@ Resolve now imports ordinary full audio/media files through the Media Storage ro
 
 In both extensions, background watching keeps a separate scan from the manual list you are reviewing. Watching no longer expires selected manual files. Import is enabled only after actual selection; an import attempt consumes and clears that reviewed list, and a failure asks for a fresh scan. Stop/cancel and expiry prevent stale or late imports. Existing additive behavior, exact-file checks, project guards and verified backups remain.
 
-[Download the repaired installers](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-02), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installation. Use this current GitHub download rather than the older offline installers bundled in application v1.6.2. The latest application update remains v1.6.2.
+[Download the repaired installers](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-02), or use **CD PP EXT → Check for updates**. Quit the relevant editor before installation. Use this current GitHub download rather than the older offline installers bundled in application v1.6.2. The current application release is **v1.7.0**.
 
 The 311 Tool Box checks and complete committed local extension release checks pass. Anonymous downloads match the published source files and pass signature, checksum and package verification. Live editor validation of the repaired import route remains pending; first use should be on a project copy. No real project or source media was changed by the automated tests.
 
@@ -88,7 +100,7 @@ Resolve additionally offers native still export, supported native effects on sel
 
 These utilities cover supported scripting workflows and are not full replacements for third-party plugins. Advanced generic unnest/unmerge with effect/keyframe preservation, animated anchor compensation, custom GPU effects, clipboard insertion, global shortcuts/control-surface hooks, .kys conversion and gamification are not included.
 
-[Download Tool Box](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-01), or use **CD PP EXT → Check for updates** in the collection or standalone app. Quit the relevant editor before installing and reopen afterward. No collection reinstall or GitHub login is required. The latest application update remains **v1.6.2**, whose bundled offline host installers remain the earlier versions.
+[Download Tool Box](https://github.com/hank-creativedynamic/CD-Pipeline-Releases/releases/tag/extensions-2026-12-03-01), or use **CD PP EXT → Check for updates** in the collection or standalone app. Quit the relevant editor before installing and reopen afterward. No collection reinstall or GitHub login is required. The current application release is **v1.7.0**, which bundles Premiere 1.0.18 and Resolve 1.0.8.
 
 The 240 new Tool Box checks and full committed extension release checks passed locally. Anonymous downloads passed the production updater's pinned signature, checksum and package checks; every packaged source file matches the release commit. **Live editor validation remains pending; first use should be on a project copy.**
 
@@ -143,8 +155,8 @@ Use **v1.5.2 or later** for the corrected updater. Versions before v1.5.0 lack i
 
 The apps verify the publisher's signed update feed, the download checksum, app identity, and code signature before replacement. Installation waits until the app is idle, preserves a backup, and leaves user settings and media outside the app bundle. Automatic checks notify you; installation requires your action.
 
-Starting with **v1.5.1**, Premiere and Resolve extension updates come directly from this GitHub repository. Open **CD PP EXT → Check for updates** in the collection or standalone app. Editors enter no update URL or publisher key and need no GitHub sign-in. Quit Premiere before its explicit update action; Resolve uses the verified installer download and its extracted installer command. Signed extension-only releases can update host tools independently while the latest application release keeps serving app updates.
+Starting with **v1.5.1**, Premiere and Resolve extension updates come directly from this GitHub repository. In v1.7.0 open **Extension Updater → Check for updates** in the collection or standalone app. Editors enter no update URL or publisher key and need no GitHub sign-in. Quit Premiere before its explicit update action; Resolve uses the verified installer download and its extracted installer command. Signed extension-only releases can update host tools independently while the latest application release keeps serving app updates.
 
-The app bundles currently use local development signatures and are not Apple-notarized. macOS may require approval to open a trusted download. Accounts saved in Keychain can be recovered using **Integrations → Restore saved connections**; macOS may ask for Keychain approval again after an update.
+The app bundles currently use local development signatures and are not Apple-notarized. macOS may require approval to open a trusted download. Version 1.7.0 has no integration setup or recovery page and leaves existing Keychain credentials in place.
 
 Do not edit or replace published release assets. Future versions receive a new version tag, signed feed, and app downloads.
